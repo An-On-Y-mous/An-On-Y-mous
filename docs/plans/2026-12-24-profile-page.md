@@ -2,8 +2,8 @@
 
 - **Plan file:** `docs/plans/2026-12-24-profile-page.md`
 - **Branch:** `feat/profile-page`, from `dev`
-- **Current version:** v2
-- **Status:** approved (v2, on 2026-12-24), in progress
+- **Current version:** v3
+- **Status:** in review. v2 was approved on 2026-12-24, and v3 holds the changes the owner asked for on 2026-12-25
 
 ## 1. Goal
 
@@ -16,15 +16,15 @@ A GitHub profile page that looks like one terminal session, in the same colours 
 
 ## 3. The page, from top to bottom
 
-| #   | Part               | What it shows                                                                                                 |
-| --- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| 1   | Big name           | ANONYMOUS, typed out in the terminal window                                                                   |
-| 2   | Role               | Freelance full-stack developer                                                                                |
-| 3   | Links              | LinkedIn, Discord, email and "Portfolio: coming soon"                                                         |
-| 4   | Production palette | The tech stack in groups, without percentages                                                                 |
-| 5   | Project            | TuneFrames Studioz, linked to the live site                                                                   |
-| 6   | Contribution trail | An orange snake crossing the real contribution year, updated daily                                            |
-| 7   | Play the next move | Alekhine vs Reshevsky, Kemeri 1937, in Alekhine's Defence, up to the queen sacrifice and the forced checkmate |
+| #   | Part               | What it shows                                                                           |
+| --- | ------------------ | --------------------------------------------------------------------------------------- |
+| 1   | Big name           | ANONYMOUS, typed out in the terminal window                                             |
+| 2   | Role               | Freelance full-stack developer                                                          |
+| 3   | Links              | LinkedIn, Discord, email and "Portfolio: coming soon", which opens the coming soon page |
+| 4   | Production palette | The tech stack in groups, without percentages                                           |
+| 5   | Project            | TuneFrames Studioz, without a link                                                      |
+| 6   | Contribution trail | An orange snake crossing the real contribution year, updated daily                      |
+| 7   | Play the next move | A board that plays a short famous game by itself, without names or moves                |
 
 ## 4. Decisions
 
@@ -47,20 +47,21 @@ A GitHub profile page that looks like one terminal session, in the same colours 
 
 ## 6. Steps
 
-| #   | Step                                                           | Acceptance check                              | Status    |
-| --- | -------------------------------------------------------------- | --------------------------------------------- | --------- |
-| 1   | Create the public repository with `dev` as its main branch     | The repository is online with this plan       | done      |
-| 2   | Draw still versions of all pictures and show them to the owner | The owner likes the look                      | in review |
-| 3   | Animate the name and the tech stack                            | Both play once and then rest                  | todo      |
-| 4   | Build the snake from the real contributions                    | The number matches the GitHub profile         | todo      |
-| 5   | Build the chess replay                                         | Every move is legal and the last one is right | todo      |
-| 6   | Add the daily update with GitHub Actions                       | A manual run updates the `output` branch      | todo      |
-| 7   | Write the page, with descriptions and still versions           | It reads well without pictures                | todo      |
-| 8   | Check dark, light and phone sizes on GitHub, then open the PR  | The PR is open and the owner has the link     | todo      |
+| #   | Step                                                           | Acceptance check                              | Status                           |
+| --- | -------------------------------------------------------------- | --------------------------------------------- | -------------------------------- |
+| 1   | Create the public repository with `dev` as its main branch     | The repository is online with this plan       | done                             |
+| 2   | Draw still versions of all pictures and show them to the owner | The owner likes the look                      | done                             |
+| 3   | Animate the name and the tech stack                            | Both play once and then rest                  | done                             |
+| 4   | Build the snake from the real contributions                    | The number matches the GitHub profile         | done                             |
+| 5   | Build the chess replay                                         | Every move is legal and the last one is right | done                             |
+| 6   | Add the daily update with GitHub Actions                       | A manual run updates the `output` branch      | built, first run after the merge |
+| 7   | Write the page, with descriptions and still versions           | It reads well without pictures                | done                             |
+| 8   | Check dark, light and phone sizes on GitHub, then open the PR  | The PR is open and the owner has the link     | in progress                      |
 
 ## 7. Change log
 
-| Version | Date       | What changed                                                                                  | Why                 | Steps affected |
-| ------- | ---------- | --------------------------------------------------------------------------------------------- | ------------------- | -------------- |
-| v1      | 2026-12-24 | First draft                                                                                   | –                   | –              |
-| v2      | 2026-12-24 | New role text, two tools removed, no company or photo, chess game changed to an Alekhine game | The owner's answers | 2, 5, 7        |
+| Version | Date       | What changed                                                                                                                                                   | Why                                    | Steps affected |
+| ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------- |
+| v1      | 2026-12-24 | First draft                                                                                                                                                    | –                                      | –              |
+| v2      | 2026-12-24 | New role text, two tools removed, no company or photo, chess game changed to an Alekhine game                                                                  | The owner's answers                    | 2, 5, 7        |
+| v3      | 2026-12-25 | A shorter chess game without any text (Alekhine against four amateurs, 1935), the coming soon page linked, the link to the project and React Hook Form removed | The owner looked at the still pictures | 5, 7           |
