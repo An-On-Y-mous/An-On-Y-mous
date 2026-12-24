@@ -4,13 +4,14 @@ The [README](../README.md) in the main folder is the page on my GitHub profile. 
 
 ## Change something
 
-| To change                          | Edit                                                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| The role, the links or the project | [profile.constant.ts](../src/constants/profile.constant.ts)                                               |
-| The tech stack                     | [stack.constant.ts](../src/constants/stack.constant.ts)                                                   |
-| The colours                        | [theme.constant.ts](../src/constants/theme.constant.ts), only the four at the top                         |
-| The chess game                     | [game.constant.ts](../src/chess/game.constant.ts). An impossible move stops the script                    |
-| The big name                       | `PROFILE.name`, and any new letter in [letters.constant.ts](../src/pictures/wordmark/letters.constant.ts) |
+| To change                                                     | Edit                                                                                                      |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| The role, the links, the project or the invitation at the end | [profile.constant.ts](../src/constants/profile.constant.ts)                                               |
+| The tech stack                                                | [stack.constant.ts](../src/constants/stack.constant.ts)                                                   |
+| The colours                                                   | [theme.constant.ts](../src/constants/theme.constant.ts), only the four at the top                         |
+| The chess game                                                | [game.constant.ts](../src/chess/game.constant.ts). An impossible move stops the script                    |
+| The big name                                                  | `PROFILE.name`, and any new letter in [letters.constant.ts](../src/pictures/wordmark/letters.constant.ts) |
+| The ideas that are typed at the end                           | [ideas.constant.ts](../src/pictures/callToAction/ideas.constant.ts)                                       |
 
 Then draw the page again and commit the result:
 
@@ -22,19 +23,19 @@ A pull request fails its check when the committed pictures do not match the code
 
 ## The contribution trail
 
-The snake is drawn again every morning by [pictures.yml](../.github/workflows/pictures.yml), and after every merge into `dev`. The picture is saved on the `output` branch, so `dev` keeps a readable history. If GitHub sends something unexpected, the run fails and the last picture stays online.
+The trail shows the current calendar year, from January to December. It is drawn again every morning by [pictures.yml](../.github/workflows/pictures.yml), and after every merge into `dev`. The pictures are saved on the `output` branch, so `dev` keeps a readable history. If GitHub sends something unexpected, the run fails and the last pictures stay online.
 
 To run it by hand, open **Actions → Pictures → Run workflow**.
 
-To draw it on your own computer:
+To draw it on your own computer, sign in with `gh auth login` once, then:
 
 ```bash
-mkdir -p data
-gh api graphql -f login=An-On-Y-mous -F query=@src/contributions/contributions.graphql > data/contributions.json
 pnpm draw:daily
 ```
 
 The result is in `data/daily`, which is never committed.
+
+**The count of every day.** GitHub shows a picture in a README without any reaction to the mouse, and it removes image maps, embedded pages and scripts. So the trail itself shows the total of each month, and a click on it opens `days.svg`. Opened on its own, that picture shows the count of a day when the mouse is on it.
 
 ## Good to know
 
