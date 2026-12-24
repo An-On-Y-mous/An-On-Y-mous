@@ -1,4 +1,4 @@
-# Draws this year's contributions every day and publishes them on the "output" branch, where
+# Draws my contributions every day and publishes them on the "output" branch, where
 # README.md loads them from. On a pull request it only checks that everything can be drawn.
 # Actions are pinned to full commit SHAs. Update the SHA and its version comment together.
 name: Pictures

@@ -56,7 +56,7 @@ function buildTextVersion(): string {
     '',
     `**${PROJECT.name}:** ${PROJECT.summary} Built with ${PROJECT.tools.join(', ')}.`,
     '',
-    `[My contributions this year, day by day](${DAYS_URL})`,
+    `[My contributions, day by day](${DAYS_URL})`,
     '',
     `${CALL_TO_ACTION.text} [${CALL_TO_ACTION.button}](${CALL_TO_ACTION.url})`,
     '',
@@ -74,7 +74,7 @@ export function buildReadme(): string {
     buildPicture({ name: 'project', text: `${PROJECT.name}. ${PROJECT.summary}` }),
     buildPicture({
       name: 'trail',
-      text: 'Contribution trail. A snake crosses my contributions of this year',
+      text: 'Contribution trail. A snake crosses my contributions of the year',
       folder: DAILY_FOLDER,
       url: DAYS_URL,
       tip: 'Click, then point at a day to see its contributions',

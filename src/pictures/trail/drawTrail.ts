@@ -20,7 +20,7 @@ function buildEatMotion(seconds: number): string {
   return `.day{animation:eat ${seconds.toFixed(3)}s linear infinite}@keyframes eat{0%,${share(GONE)}%{opacity:0}${share(GONE + REGROW)}%,99.9%{opacity:1}100%{opacity:0}}`;
 }
 
-/** This year's contributions, with a snake that eats its way through them. */
+/** One year of contributions, with a snake that eats its way through them. */
 export function drawTrail({ year, total, days }: Contributions, screen: Screen): string {
   const { width, padding, text, name } = screen;
   const isPhone = name === 'phone';

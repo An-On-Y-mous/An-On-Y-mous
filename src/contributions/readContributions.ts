@@ -60,5 +60,7 @@ export function readContributions(answer: string, today: string): Contributions 
     if (!Array.isArray(list)) throw new Error('GitHub sent a week without days');
     return list.map((day: unknown) => readDay(day, index, today));
   });
-  return { year: today.slice(0, 4), total, days };
+  const year = days[0]?.date.slice(0, 4);
+  if (!year) throw new Error('GitHub sent a year without days');
+  return { year, total, days };
 }
