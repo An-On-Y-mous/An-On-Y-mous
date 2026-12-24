@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "draw": "node src/drawPictures.ts"
+    "draw": "node src/drawPage.ts",
+    "draw:daily": "node src/drawDailyPictures.ts"
   }
 }
