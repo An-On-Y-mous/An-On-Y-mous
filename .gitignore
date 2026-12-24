@@ -1,0 +1,33 @@
+# --- env files: never committed (only the example is) ---
+.env
+.env.*
+!.env.example
+
+# --- dependencies & builds ---
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+
+# --- tooling ---
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# --- secrets that sometimes sneak in ---
+*.pem
+*.key
+*.p12
+service-account*.json
+
+# --- fetched contribution data, only used while drawing ---
+data/
