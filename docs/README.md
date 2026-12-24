@@ -9,7 +9,6 @@ The [README](../README.md) in the main folder is the page on my GitHub profile. 
 | The role, the links, the project or the invitation at the end | [profile.constant.ts](../src/constants/profile.constant.ts)                                               |
 | The tech stack                                                | [stack.constant.ts](../src/constants/stack.constant.ts)                                                   |
 | The colours                                                   | [theme.constant.ts](../src/constants/theme.constant.ts), only the four at the top                         |
-| The chess game                                                | [game.constant.ts](../src/chess/game.constant.ts). An impossible move stops the script                    |
 | The big name                                                  | `PROFILE.name`, and any new letter in [letters.constant.ts](../src/pictures/wordmark/letters.constant.ts) |
 | The ideas that are typed at the end                           | [ideas.constant.ts](../src/pictures/callToAction/ideas.constant.ts)                                       |
 
