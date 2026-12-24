@@ -9,6 +9,11 @@ export interface Piece {
   /** What the picture says, for screen readers. */
   readonly label: string;
   readonly body: string;
+  /**
+   * The CSS animations. Visitors who turned motion off never get them, so the picture without them
+   * must be complete.
+   */
+  readonly motion?: string;
   readonly isTop?: boolean;
   readonly isBottom?: boolean;
   readonly hasLeftSide?: boolean;
@@ -44,7 +49,10 @@ function drawBackground({ width, height, isTop, isBottom }: Piece): string {
  * The pieces stand on top of each other without a gap, so the page looks like one long window.
  */
 export function drawPiece(piece: Piece): string {
-  const { width, height, label, body } = piece;
+  const { width, height, label, body, motion } = piece;
   const name = escapeText(label);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${name}" font-family="${FONT}"><title>${name}</title>${drawBackground(piece)}${body}${drawFrame(piece)}</svg>\n`;
+  const style = motion
+    ? `<style>@media (prefers-reduced-motion:no-preference){${motion}}</style>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${name}" font-family="${FONT}"><title>${name}</title>${style}${drawBackground(piece)}${body}${drawFrame(piece)}</svg>\n`;
 }

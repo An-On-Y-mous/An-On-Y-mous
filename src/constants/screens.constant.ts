@@ -12,14 +12,14 @@ export interface Screen {
   };
 }
 
-export const WIDE: Screen = {
+const WIDE: Screen = {
   name: 'wide',
   width: 860,
   padding: 40,
   text: { heading: 18, title: 24, body: 15, small: 13.5 },
 };
 
-export const PHONE: Screen = {
+const PHONE: Screen = {
   name: 'phone',
   width: 400,
   padding: 18,

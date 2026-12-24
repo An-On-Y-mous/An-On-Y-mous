@@ -19,7 +19,6 @@ export const STACK: readonly StackGroup[] = [
       'TanStack Query',
       'Zustand',
       'Redux Toolkit',
-      'React Hook Form',
       'Zod',
       'MUI',
       'Vite',
