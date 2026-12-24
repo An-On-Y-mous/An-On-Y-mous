@@ -1,7 +1,10 @@
-import { readFileSync } from 'node:fs';
-
 export interface Day {
+  /** Year, month and day, like 2026-12-25. */
   readonly date: string;
+  /** 1 is January. */
+  readonly month: number;
+  /** GitHub sends the whole year, so the days after today are in it too. */
+  readonly isFuture: boolean;
   readonly count: number;
   /** 0 is a day without contributions, 4 is one of the busiest. */
   readonly level: number;
@@ -11,6 +14,7 @@ export interface Day {
 }
 
 export interface Contributions {
+  readonly year: string;
   readonly total: number;
   readonly days: readonly Day[];
 }
@@ -24,7 +28,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const readPath = (data: unknown, path: readonly string[]): unknown =>
   path.reduce<unknown>((value, key) => (isRecord(value) ? value[key] : undefined), data);
 
-function readDay(value: unknown, week: number): Day {
+function readDay(value: unknown, week: number, today: string): Day {
   const [date, count, level, weekday] = [
     readPath(value, ['date']),
     readPath(value, ['contributionCount']),
@@ -35,15 +39,16 @@ function readDay(value: unknown, week: number): Day {
     throw new Error('GitHub sent a day in an unknown form');
   }
   if (level < 0) throw new Error(`GitHub sent an unknown level for ${date}`);
-  return { date, count, level, week, weekday };
+  const month = Number(date.slice(5, 7));
+  return { date, month, isFuture: date > today, count, level, week, weekday };
 }
 
 /**
- * Reads the answer of `contributions.graphql` from a file. It checks every value, so a change at
- * GitHub stops the daily update and the last good picture stays online.
+ * Reads GitHub's answer to `contributions.graphql`. It checks every value, so a change at GitHub
+ * stops the daily update and the last good picture stays online.
  */
-export function readContributions(path: string): Contributions {
-  const data: unknown = JSON.parse(readFileSync(path, 'utf8'));
+export function readContributions(answer: string, today: string): Contributions {
+  const data: unknown = JSON.parse(answer);
   const base = ['data', 'user', 'contributionsCollection', 'contributionCalendar'];
   const total = readPath(data, [...base, 'totalContributions']);
   const weeks = readPath(data, [...base, 'weeks']);
@@ -53,7 +58,7 @@ export function readContributions(path: string): Contributions {
   const days = weeks.flatMap((week: unknown, index) => {
     const list = readPath(week, ['contributionDays']);
     if (!Array.isArray(list)) throw new Error('GitHub sent a week without days');
-    return list.map((day: unknown) => readDay(day, index));
+    return list.map((day: unknown) => readDay(day, index, today));
   });
-  return { total, days };
+  return { year: today.slice(0, 4), total, days };
 }

@@ -1,3 +1,5 @@
+const EMAIL = 'kishorerajendran2003@gmail.com';
+
 /** The facts on the page. Only true things the owner has confirmed belong here. */
 export const PROFILE = {
   name: 'ANONYMOUS',
@@ -26,7 +28,7 @@ export const LINKS: readonly ProfileLink[] = [
     lines: ['Discord'],
     url: 'https://discord.com/users/763041649236246598',
   },
-  { id: 'email', lines: ['Email'], url: 'mailto:kishorerajendran2003@gmail.com' },
+  { id: 'email', lines: ['Email'], url: `mailto:${EMAIL}` },
   {
     id: 'portfolio',
     lines: ['Portfolio:', 'coming soon'],
@@ -41,4 +43,12 @@ export const PROJECT = {
   summary:
     'An interactive 3D website for a music, sound and film post-production studio in Chennai.',
   tools: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Tailwind CSS'],
+} as const;
+
+/** The invitation at the end. It opens an email with the subject already filled in. */
+export const CALL_TO_ACTION = {
+  verb: 'build',
+  text: 'Tell me what you want to build. A rough idea is enough.',
+  button: 'Send me your idea',
+  url: `mailto:${EMAIL}?subject=${encodeURIComponent('I have an idea')}`,
 } as const;

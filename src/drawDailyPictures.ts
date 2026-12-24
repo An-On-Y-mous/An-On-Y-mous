@@ -1,19 +1,27 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { OWNER } from './constants/page.constant.ts';
 import { SCREENS } from './constants/screens.constant.ts';
+import { fetchContributions } from './contributions/fetchContributions.ts';
 import { readContributions } from './contributions/readContributions.ts';
+import { drawDays } from './pictures/trail/drawDays.ts';
 import { drawTrail } from './pictures/trail/drawTrail.ts';
 
-const CONTRIBUTIONS_FILE = 'data/contributions.json';
 const FOLDER = 'data/daily';
 
-/** Draws the contribution trail. GitHub Actions runs this every day and publishes the result. */
+/** The date where I live, like 2026-12-25, because the servers of GitHub run on another time. */
+const getToday = (): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+
+/** Draws this year's contributions. GitHub Actions runs this every day and publishes the result. */
 function drawDailyPictures(): void {
-  const contributions = readContributions(CONTRIBUTIONS_FILE);
+  const today = getToday();
+  const contributions = readContributions(fetchContributions(OWNER, today.slice(0, 4)), today);
   mkdirSync(FOLDER, { recursive: true });
   for (const screen of SCREENS) {
     writeFileSync(`${FOLDER}/trail-${screen.name}.svg`, drawTrail(contributions, screen));
   }
-  console.log(`Drew ${contributions.total} contributions on ${contributions.days.length} days`);
+  writeFileSync(`${FOLDER}/days.svg`, drawDays(contributions));
+  console.log(`Drew ${contributions.total} contributions in ${contributions.year}`);
 }
 
 drawDailyPictures();

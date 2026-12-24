@@ -6,7 +6,7 @@ const FOREGROUND = '#e9e6df';
 const SAND = '#b7ab98';
 const ACCENT = '#eb5939';
 
-/** Everything else is mixed from the four. The accent marks only the thing that moves. */
+/** Everything else is mixed from the four. The accent marks what moves, and the one main button. */
 export const COLORS = {
   background: BACKGROUND,
   foreground: FOREGROUND,
@@ -17,6 +17,7 @@ export const COLORS = {
   bar: mixColors(SAND, BACKGROUND, 0.07),
   letterShade: mixColors(SAND, BACKGROUND, 0.44),
   emptyDay: mixColors(SAND, BACKGROUND, 0.09),
+  futureDay: mixColors(SAND, BACKGROUND, 0.045),
   boardDark: mixColors(SAND, BACKGROUND, 0.2),
   boardLight: mixColors(SAND, BACKGROUND, 0.42),
 } as const;
