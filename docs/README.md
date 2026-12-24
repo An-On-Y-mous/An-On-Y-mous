@@ -23,7 +23,7 @@ A pull request fails its check when the committed pictures do not match the code
 
 ## The contribution trail
 
-The trail shows the current calendar year, from January to December. It is drawn again every morning by [pictures.yml](../.github/workflows/pictures.yml), and after every merge into `dev`. The pictures are saved on the `output` branch, so `dev` keeps a readable history. If GitHub sends something unexpected, the run fails and the last pictures stay online.
+The trail shows one calendar year, from January to December. A new year is almost empty at first, so the last one stays until 31 January ([pickYear.ts](../src/contributions/pickYear.ts)). The trail is drawn again every morning by [pictures.yml](../.github/workflows/pictures.yml), and after every merge into `dev`. The pictures are saved on the `output` branch, so `dev` keeps a readable history. If GitHub sends something unexpected, the run fails and the last pictures stay online.
 
 To run it by hand, open **Actions → Pictures → Run workflow**.
 
