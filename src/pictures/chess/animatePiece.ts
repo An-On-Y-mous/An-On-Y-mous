@@ -1,5 +1,5 @@
 import { getLastSquare, type TrackedPiece } from '../../chess/trackPieces.ts';
-import { createAnimation, type Hold } from './createAnimation.ts';
+import { createAnimation, type Hold } from '../../svg/createAnimation.ts';
 import { type BoardPlace, placeSquare } from './drawBoard.ts';
 import type { Timeline } from './gameTimeline.ts';
 

@@ -33,9 +33,9 @@ export function drawChess(screen: Screen): string {
   return drawPiece({
     width: screen.width,
     height: place.y + place.cell * 8 + 50,
-    label: 'Play the next move. A chess game that plays by itself',
+    label: 'Checkmate on repeat. A chess game that plays by itself',
     body: [
-      drawCommand('play-the-next-move', screen),
+      drawCommand('checkmate-on-repeat', screen),
       drawBoard(place),
       king ? drawOutline(king, place, MATE) : '',
       pieces.body,

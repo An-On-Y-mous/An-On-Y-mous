@@ -47,6 +47,8 @@ function drawBackground({ width, height, isTop, isBottom }: Piece): string {
 /**
  * Draws one piece of the terminal window as a complete SVG file.
  * The pieces stand on top of each other without a gap, so the page looks like one long window.
+ * Browsers round the size of a picture to whole pixels. Without `preserveAspectRatio` that leaves a
+ * thin light line between two pieces.
  */
 export function drawPiece(piece: Piece): string {
   const { width, height, label, body, motion } = piece;
@@ -54,5 +56,5 @@ export function drawPiece(piece: Piece): string {
   const style = motion
     ? `<style>@media (prefers-reduced-motion:no-preference){${motion}}</style>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${name}" font-family="${FONT}"><title>${name}</title>${style}${drawBackground(piece)}${body}${drawFrame(piece)}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${name}" font-family="${FONT}"><title>${name}</title>${style}${drawBackground(piece)}${body}${drawFrame(piece)}</svg>\n`;
 }

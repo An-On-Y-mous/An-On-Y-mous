@@ -10,6 +10,9 @@ export interface TextOptions {
   readonly fill?: string;
   readonly weight?: 400 | 700;
   readonly anchor?: 'start' | 'middle' | 'end';
+  readonly isUnderlined?: boolean;
+  /** Gives the text exactly its measured width in every font, for a cursor that follows it. */
+  readonly hasFixedWidth?: boolean;
 }
 
 export const escapeText = (value: string): string =>
@@ -20,7 +23,11 @@ export const measureText = (value: string, size: number): number =>
 
 export function drawText(value: string, options: TextOptions): string {
   const { x, y, size, fill = COLORS.foreground, weight = 400, anchor = 'start' } = options;
-  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${escapeText(value)}</text>`;
+  const extra = [
+    options.isUnderlined ? ' text-decoration="underline"' : '',
+    options.hasFixedWidth ? ` textLength="${measureText(value, size).toFixed(1)}"` : '',
+  ].join('');
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${extra}>${escapeText(value)}</text>`;
 }
 
 /** Splits a sentence into lines that fit a width, because SVG text does not wrap by itself. */
