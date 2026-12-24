@@ -3,7 +3,7 @@
 - **Plan file:** `docs/plans/2026-12-24-profile-page.md`
 - **Branch:** `feat/profile-page`, from `dev`
 - **Current version:** v3
-- **Status:** in review. v2 was approved on 2026-12-24, and v3 holds the changes the owner asked for on 2026-12-25
+- **Status:** done, waiting for the merge. v2 was approved on 2026-12-24, and v3 holds the changes the owner asked for on 2026-12-25
 
 ## 1. Goal
 
@@ -56,7 +56,7 @@ A GitHub profile page that looks like one terminal session, in the same colours 
 | 5   | Build the chess replay                                         | Every move is legal and the last one is right | done                             |
 | 6   | Add the daily update with GitHub Actions                       | A manual run updates the `output` branch      | built, first run after the merge |
 | 7   | Write the page, with descriptions and still versions           | It reads well without pictures                | done                             |
-| 8   | Check dark, light and phone sizes on GitHub, then open the PR  | The PR is open and the owner has the link     | in progress                      |
+| 8   | Check dark, light and phone sizes on GitHub, then open the PR  | The PR is open and the owner has the link     | done                             |
 
 ## 7. Change log
 
