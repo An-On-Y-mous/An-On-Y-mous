@@ -1,0 +1,79 @@
+# Draws the contribution trail every day and publishes it on the "output" branch, where README.md
+# loads it from. On a pull request it only checks that everything can be drawn.
+# Actions are pinned to full commit SHAs. Update the SHA and its version comment together.
+name: Pictures
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+  schedule:
+    - cron: '17 1 * * *' # every day at 06:47 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  LOGIN: ${{ github.repository_owner }}
+
+jobs:
+  check:
+    name: Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Draw the page and compare it with the committed files
+        run: |
+          node src/drawPage.ts
+          git diff --exit-code -- README.md pictures
+      - name: Draw the daily picture
+        run: |
+          mkdir -p data
+          gh api graphql -f login="$LOGIN" -F query=@src/contributions/contributions.graphql > data/contributions.json
+          node src/drawDailyPictures.ts
+
+  publish:
+    name: Publish
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the picture is committed to the "output" branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Draw the daily picture
+        run: |
+          mkdir -p data
+          gh api graphql -f login="$LOGIN" -F query=@src/contributions/contributions.graphql > data/contributions.json
+          node src/drawDailyPictures.ts
+      - name: Publish it when it changed
+        run: |
+          git fetch --depth=1 origin output
+          git worktree add --detach ../daily FETCH_HEAD
+          cp data/daily/trail-*.svg ../daily/
+          cd ../daily
+          git add .
+          if git diff --cached --quiet; then echo 'Nothing changed'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(trail): update the contribution picture'
+          git push origin HEAD:refs/heads/output
