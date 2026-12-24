@@ -8,7 +8,7 @@ function drawIdea({ lines, shade, dashes }: Idea, index: number): string {
   const isHidden = index < IDEAS.length - 1;
   return [
     `<g class="idea${index}"${isHidden ? ' opacity="0"' : ''}>`,
-    shade ? `<path d="${shade}" fill="${COLORS.boardDark}" stroke="none"/>` : '',
+    shade ? `<path d="${shade}" fill="${COLORS.sketchShade}" stroke="none"/>` : '',
     dashes ? `<path d="${dashes}" stroke-dasharray="6 6"/>` : '',
     `<path d="${lines}"/></g>`,
   ].join('');

@@ -3,7 +3,6 @@ import { LINKS } from './constants/profile.constant.ts';
 import { SCREENS } from './constants/screens.constant.ts';
 import { buildReadme } from './page/buildReadme.ts';
 import { drawCallToAction } from './pictures/callToAction/drawCallToAction.ts';
-import { drawChess } from './pictures/chess/drawChess.ts';
 import { drawLink } from './pictures/drawLink.ts';
 import { drawPalette } from './pictures/drawPalette.ts';
 import { drawProject } from './pictures/drawProject.ts';
@@ -19,7 +18,6 @@ function drawPage(): void {
       wordmark: drawWordmark(screen),
       palette: drawPalette(screen),
       project: drawProject(screen),
-      chess: drawChess(screen),
       'call-to-action': drawCallToAction(screen),
     };
     for (const link of LINKS) pictures[`link-${link.id}`] = drawLink(link, screen);

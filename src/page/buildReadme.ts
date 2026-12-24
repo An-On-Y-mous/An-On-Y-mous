@@ -80,10 +80,6 @@ export function buildReadme(): string {
       tip: 'Click, then point at a day to see its contributions',
     }),
     buildPicture({
-      name: 'chess',
-      text: 'Checkmate on repeat. A chess game that plays by itself',
-    }),
-    buildPicture({
       name: 'call-to-action',
       text: `${CALL_TO_ACTION.text} ${CALL_TO_ACTION.button}`,
       url: CALL_TO_ACTION.url,

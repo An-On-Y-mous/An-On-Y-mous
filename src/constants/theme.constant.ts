@@ -18,8 +18,7 @@ export const COLORS = {
   letterShade: mixColors(SAND, BACKGROUND, 0.44),
   emptyDay: mixColors(SAND, BACKGROUND, 0.09),
   futureDay: mixColors(SAND, BACKGROUND, 0.045),
-  boardDark: mixColors(SAND, BACKGROUND, 0.2),
-  boardLight: mixColors(SAND, BACKGROUND, 0.42),
+  sketchShade: mixColors(SAND, BACKGROUND, 0.2),
 } as const;
 
 /** From dark to light. The middle is left out, because no text colour is readable on it. */
