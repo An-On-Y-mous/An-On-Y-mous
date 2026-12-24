@@ -2,7 +2,7 @@ import { type Board, changeBoard, createStartBoard, type Square } from './board.
 import { getMoves, isInCheck } from './pieceMoves.ts';
 
 export interface Step {
-  /** The move as chess players write it, such as `Qxe5+`. */
+  /** The move as chess players write it, such as `Nxe4`. */
   readonly text: string;
   readonly isWhite: boolean;
   /** Which piece goes where. Castling moves two pieces. */
@@ -61,4 +61,11 @@ export function playGame(moves: readonly string[]): Step[] {
     board = movePieces(board, pieces);
     return { text, isWhite, moves: pieces, board };
   });
+}
+
+/** The square of the mated king, or null when the game ends in another way. */
+export function findMatedKing({ text, isWhite, board }: Step): Square | null {
+  if (!text.endsWith('#')) return null;
+  const king = isWhite ? 'k' : 'K';
+  return Object.keys(board).find((square) => board[square] === king) ?? null;
 }

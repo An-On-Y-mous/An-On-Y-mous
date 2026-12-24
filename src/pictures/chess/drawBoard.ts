@@ -1,7 +1,6 @@
-import { type Board, getFile, getRank, isWhitePiece, type Square } from '../../chess/board.ts';
+import { getFile, getRank, type Square } from '../../chess/board.ts';
 import { COLORS } from '../../constants/theme.constant.ts';
 import { drawText } from '../../svg/drawText.ts';
-import { PIECE_SHAPES } from './pieces.constant.ts';
 
 export interface BoardPlace {
   readonly x: number;
@@ -16,15 +15,6 @@ export const placeSquare = (square: Square, { x, y, cell }: BoardPlace) => ({
   y: y + (8 - getRank(square)) * cell,
 });
 
-function drawPiece(piece: string, square: Square, place: BoardPlace, isMoving: boolean): string {
-  const { x, y } = placeSquare(square, place);
-  const isWhite = isWhitePiece(piece);
-  const fill = isMoving ? COLORS.accent : isWhite ? COLORS.foreground : COLORS.background;
-  const edge = isWhite || isMoving ? COLORS.background : COLORS.sand;
-  const scale = (place.cell / 45).toFixed(3);
-  return `<path transform="translate(${x} ${y}) scale(${scale})" d="${PIECE_SHAPES[piece.toUpperCase()]}" fill="${fill}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round"/>`;
-}
-
 function drawSquares({ x, y, cell }: BoardPlace): string {
   const size = cell * 8;
   const dark = Array.from({ length: 32 }, (_, index) => {
@@ -36,7 +26,7 @@ function drawSquares({ x, y, cell }: BoardPlace): string {
 }
 
 /** The letters below the board and the numbers beside it. */
-function drawNames({ x, y, cell }: BoardPlace): string {
+function drawMarks({ x, y, cell }: BoardPlace): string {
   const options = { size: 11, fill: COLORS.muted, anchor: 'middle' } as const;
   return Array.from({ length: 8 }, (_, index) => {
     const middle = index * cell + cell / 2;
@@ -49,10 +39,14 @@ function drawNames({ x, y, cell }: BoardPlace): string {
   }).join('');
 }
 
-/** One position on the board. The piece that has just moved is orange. */
-export function drawBoard(board: Board, moved: Square, place: BoardPlace): string {
-  const pieces = Object.entries(board).map(([square, piece]) =>
-    drawPiece(piece, square, place, square === moved),
-  );
-  return drawSquares(place) + drawNames(place) + pieces.join('');
+/** The empty board with its letters and numbers. */
+export function drawBoard(place: BoardPlace): string {
+  return drawSquares(place) + drawMarks(place);
+}
+
+/** An orange line on the inside of one square. It marks the mated king without a word. */
+export function drawOutline(square: Square, place: BoardPlace, className: string): string {
+  const { x, y } = placeSquare(square, place);
+  const size = place.cell - 3;
+  return `<rect class="${className}" x="${x + 1.5}" y="${y + 1.5}" width="${size}" height="${size}" fill="none" stroke="${COLORS.accent}" stroke-width="3"/>`;
 }
