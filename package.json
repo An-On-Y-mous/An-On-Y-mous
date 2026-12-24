@@ -1,0 +1,14 @@
+{
+  "name": "github-profile",
+  "private": true,
+  "type": "module",
+  "description": "Draws the pictures on my GitHub profile page",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "draw": "node src/drawPage.ts",
+    "draw:daily": "node src/drawDailyPictures.ts"
+  }
+}
