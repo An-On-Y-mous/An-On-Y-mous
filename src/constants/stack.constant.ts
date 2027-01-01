@@ -47,11 +47,11 @@ export const STACK: readonly StackGroup[] = [
   {
     name: 'saas',
     tools: [
-      'Multi-tenant apps',
+      'Multi-tenant architecture',
+      'PWA',
       'Access control (RBAC)',
       'OAuth login',
       'JWT',
-      'PWA',
       'Payment gateway integration',
     ],
   },
