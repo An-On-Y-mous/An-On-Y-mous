@@ -22,7 +22,7 @@ export const STACK: readonly StackGroup[] = [
       'Zod',
       'MUI',
       'Vite',
-      'SEO',
+      'Technical SEO',
     ],
   },
   {
@@ -51,14 +51,13 @@ export const STACK: readonly StackGroup[] = [
       'Access control (RBAC)',
       'OAuth login',
       'JWT',
-      'Push notifications',
       'PWA',
-      'Online payments',
+      'Payment gateway integration',
     ],
   },
   {
     name: 'ai',
-    tools: ['AI integration', 'AI chatbots', 'AI workflow automation', 'AI agents', 'Claude Code'],
+    tools: ['AI integration', 'AI chatbots', 'AI workflow automation', 'AI agents'],
   },
   {
     name: 'devops',
@@ -75,5 +74,5 @@ export const STACK: readonly StackGroup[] = [
       'PostHog',
     ],
   },
-  { name: 'hardware', tools: ['ESP and Arduino boards', 'Arduino framework', 'PlatformIO'] },
+  { name: 'hardware', tools: ['ESP32', 'ESPHome', 'PlatformIO', 'ESP and Arduino boards'] },
 ];
