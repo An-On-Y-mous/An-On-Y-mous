@@ -5,7 +5,7 @@ export interface StackGroup {
 
 /** Every tool the owner has worked with and confirmed, in the order it is shown. */
 export const STACK: readonly StackGroup[] = [
-  { name: 'languages', tools: ['TypeScript', 'JavaScript', 'Python', 'HTML', 'CSS', 'Sass'] },
+  { name: 'languages', tools: ['TypeScript', 'JavaScript', 'Python', 'HTML', 'CSS'] },
   {
     name: 'frontend',
     tools: [
@@ -22,9 +22,13 @@ export const STACK: readonly StackGroup[] = [
       'Zod',
       'MUI',
       'Vite',
+      'SEO',
     ],
   },
-  { name: 'backend', tools: ['Node.js', 'NestJS', 'Express', 'BullMQ'] },
+  {
+    name: 'backend',
+    tools: ['Node.js', 'NestJS', 'Express', 'REST APIs', 'BullMQ', 'Payload CMS'],
+  },
   {
     name: 'data',
     tools: [
@@ -37,20 +41,39 @@ export const STACK: readonly StackGroup[] = [
       'Mongoose',
       'Supabase',
       'Firebase',
+      'S3 storage',
     ],
   },
   {
-    name: 'servers',
+    name: 'saas',
+    tools: [
+      'Multi-tenant apps',
+      'Access control (RBAC)',
+      'OAuth login',
+      'JWT',
+      'Push notifications',
+      'PWA',
+      'Online payments',
+    ],
+  },
+  {
+    name: 'ai',
+    tools: ['AI integration', 'AI chatbots', 'AI workflow automation', 'AI agents', 'Claude Code'],
+  },
+  {
+    name: 'devops',
     tools: [
       'Docker',
       'Linux',
+      'Nginx',
       'GitHub Actions',
       'Vercel',
       'AWS',
       'Google Cloud',
       'Azure',
       'Turborepo',
+      'PostHog',
     ],
   },
-  { name: 'devices', tools: ['ESP32', 'ESPHome', 'PlatformIO'] },
+  { name: 'hardware', tools: ['ESP and Arduino boards', 'Arduino framework', 'PlatformIO'] },
 ];
