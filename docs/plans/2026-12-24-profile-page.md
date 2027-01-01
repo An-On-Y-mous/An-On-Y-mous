@@ -2,7 +2,7 @@
 
 - **Plan file:** `docs/plans/2026-12-24-profile-page.md`
 - **Branch:** `feat/profile-page`, from `dev`
-- **Current version:** v8
+- **Current version:** v9
 - **Status:** done, the owner asked for the merge on 2026-12-25. v2 was approved on 2026-12-24, and v3 to v6 hold the changes the owner asked for on 2026-12-25
 
 ## 1. Goal
@@ -70,3 +70,4 @@ A GitHub profile page that looks like one terminal session, in the same colours 
 | v6      | 2026-12-25 | The chess section is removed                                                                                                                                                | The owner decided the page is better without it                          | 5, 7           |
 | v7      | 2027-01-01 | New groups for SaaS and AI, more backend, data and DevOps skills, hardware named in general words, Sass and ESPHome removed                                                 | The owner picked the skills that clients look for                        | 3              |
 | v8      | 2027-01-01 | Technical words: multi-tenant architecture, payment gateway integration, technical SEO. Removed: push notifications, Claude Code, Arduino framework. Back: ESP32, ESPHome   | Developers read this page, and the owner mainly works with ESP boards    | 3              |
+| v9      | 2027-01-01 | "ESP and Arduino boards" is now "Arduino boards"                                                                                                                            | ESP32 is already the first skill in that group                           | 3              |
