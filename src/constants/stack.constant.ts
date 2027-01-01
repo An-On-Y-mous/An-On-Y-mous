@@ -74,5 +74,5 @@ export const STACK: readonly StackGroup[] = [
       'PostHog',
     ],
   },
-  { name: 'hardware', tools: ['ESP32', 'ESPHome', 'PlatformIO', 'ESP and Arduino boards'] },
+  { name: 'hardware', tools: ['ESP32', 'ESPHome', 'PlatformIO', 'Arduino boards'] },
 ];
